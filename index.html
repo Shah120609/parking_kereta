@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem Pengiraan Parking Kereta</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #e6e6e6;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container{
+            width: 500px;
+            margin: auto;
+            padding-top: 20px;
+        }
+
+        h1{
+            color: navy;
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            line-height: 50px;
+        }
+
+        input{
+            width: 400px;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #bdbdbd;
+            background: #f5f5f5;
+        }
+
+        #aksara{
+            margin: 10px;
+            font-size: 18px;
+        }
+
+        #status{
+            margin: 15px;
+            color: black;
+        }
+
+        button{
+            background: navy;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #resit{
+            width: 420px;
+            background: #dff0d8;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        #resit h2{
+            margin-bottom: 20px;
+        }
+
+        #hasil{
+            line-height: 35px;
+            font-size: 18px;
+        }
+    </style>
+
+    <script>
+
+        //Kira bilangan aksara
+        function kiraAksara(){
+            var nama = document.getElementById("nama").value;
+            document.getElementById("aksara").innerHTML =
+            "Bilangan aksara : " + nama.length;
+        }
+
+        //Kira bayaran parking
+        function kiraBayaran(){
+
+            var nama = document.getElementById("nama").value;
+            var noplat = document.getElementById("plat").value;
+            var jam = parseFloat(document.getElementById("jam").value);
+
+            var bayaran = 0;
+
+            //struktur kawalan
+            if(jam == 1)
+            {
+                bayaran = 2.00;
+            }
+            else
+            {
+                bayaran = 2.00 + ((jam - 1) * 1.50);
+            }
+
+            document.getElementById("status").innerHTML =
+            "Maklumat parkir telah dikemaskini";
+
+            document.getElementById("resit").style.display = "block";
+
+            document.getElementById("hasil").innerHTML =
+            "Nama : " + nama + "<br><br>" +
+            "No Plat : " + noplat + "<br><br>" +
+            "Jumlah Jam : " + jam + "<br><br>" +
+            "Jumlah Bayaran : RM " + bayaran.toFixed(2);
+        }
+
+        //Reset
+        function resetForm(){
+
+            document.getElementById("nama").value = "";
+            document.getElementById("plat").value = "";
+            document.getElementById("jam").value = "";
+
+            document.getElementById("aksara").innerHTML = "";
+            document.getElementById("status").innerHTML = "";
+            document.getElementById("hasil").innerHTML = "";
+
+            document.getElementById("resit").style.display = "none";
+        }
+
+        //Mouse over
+        function masuk(){
+            document.getElementById("btnKira").style.backgroundColor = "orange";
+        }
+
+        //Mouse out
+        function keluar(){
+            document.getElementById("btnKira").style.backgroundColor = "navy";
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        Sistem Pengiraan Parking<br>
+        Kereta
+    </h1>
+
+    <input type="text"
+           id="nama"
+           placeholder="Nama Pelanggan"
+           onkeyup="kiraAksara()">
+
+    <div id="aksara"></div>
+
+    <input type="text"
+           id="plat"
+           placeholder="No Pendaftaran Kenderaan">
+
+    <br>
+
+    <input type="number"
+           id="jam"
+           placeholder="Jumlah Jam Parkir">
+
+    <div id="status"></div>
+
+    <button
+        id="btnKira"
+        onclick="kiraBayaran()"
+        onmouseover="masuk()"
+        onmouseout="keluar()">
+        Kira Bayaran
+    </button>
+
+    <button onclick="resetForm()">
+        Reset
+    </button>
+
+    <div id="resit">
+
+        <h2>Resit Parking</h2>
+
+        <div id="hasil"></div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
